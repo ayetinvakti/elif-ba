@@ -10,6 +10,7 @@
 <meta property="og:description" content="Kur'an okumayı adım adım öğren.">
 <meta property="og:image" content="https://ayetinvakti.github.io/og-image.png">
 <script src="https://ayetinvakti.github.io/menu.js" defer></script>
+<link rel="stylesheet" href="https://ayetinvakti.github.io/sparkle.css?v=4">
 <meta name="theme-color" content="#0b1120">
 <script>
 (function(){
@@ -19,7 +20,11 @@ if(savedLang==='ar')document.documentElement.dir='rtl';
 const savedTheme=localStorage.getItem('theme');
 const sysDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(savedTheme==='light'||(!savedTheme&&!sysDark))document.documentElement.classList.add('light-mode');
-if(localStorage.getItem('custom_finish')==='glossy')document.documentElement.classList.add('finish-glossy');
+document.documentElement.classList.add('page-elif');
+const fin=localStorage.getItem('custom_finish');
+if(fin==='glossy'||fin==='sparkle')document.documentElement.classList.add('finish-glossy');
+if(fin==='sparkle'){document.documentElement.classList.add('finish-sparkle');
+try{if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))document.documentElement.classList.add('fin-still')}catch(e){}}
 const cA=localStorage.getItem('custom_accent'),cT=localStorage.getItem('custom_text'),cB=localStorage.getItem('custom_bg');
 if(cA)document.documentElement.style.setProperty('--accent-color',cA);
 if(cT)document.documentElement.style.setProperty('--text-color',cT);
