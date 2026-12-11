@@ -193,7 +193,7 @@ function probe(u){if(!pc[u])pc[u]=fetch(u,{method:'HEAD'}).then(function(r){retu
 function drawL(){
 var h='<div class="grid">';
 LET.forEach(function(x,i){h+='<button class="lt'+(i===sel?' on':'')+(ST['l'+i]?' ok':'')+'" data-i="'+i+'"><span class="a ar">'+x[0]+'</span><span class="n">'+x[1]+'</span></button>'});
-h+='</div><div id="det"></div><div class="card" style="margin-top:12px"><p class="m">'+t.rs+' <a style="color:var(--accent-color)" href="https://apps.apple.com/us/app/diyanet-elifba/id954260749" target="_blank" rel="noopener">'+t.rl+'</a></p></div>';P0.innerHTML=h;
+h+='</div><div id="det"></div>';P0.innerHTML=h;
 [].forEach.call(P0.querySelectorAll('.lt'),function(b){b.onclick=function(){sel=+b.dataset.i;drawL();var d=$('#det');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})}});
 var d=$('#det');if(sel<0){d.innerHTML='<p class="sub" style="margin-top:12px">'+t.pick+'</p>';prog();return}
 var x=LET[sel],c=x[0],nj=NJ.indexOf(c)>-1,hv=HEAVY.indexOf(c)>-1,pl=PEL.indexOf(c)>-1,ap=APX.indexOf(c)>-1;
